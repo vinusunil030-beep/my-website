@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  text-align:center;
+  background:linear-gradient(to top right,#ff9a9e,#fad0c4);
+  overflow:hidden;
+}
+
+h1{
+  margin-top:30px;
+  font-size:22px;
+  color:white;
+  text-shadow:0 0 10px #ff4d6d;
+}
+
+.teddy{
+  width:130px;
+  margin-top:30px;
+}
+
+.btn{
+  margin:10px;
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+}
+
+#yes1,#yes2{background:green;color:white;}
+#no1,#no2{background:red;color:white;position:fixed;}
+
+video{
+  width:85%;
+  margin-top:15px;
+  border-radius:15px;
+}
+
+/* text under video */
+#videoText{
+  margin-top:10px;
+  color:white;
+  font-size:16px;
+  text-shadow:0 0 8px black;
+}
+
+/* hearts */
+.heart{
+  position:fixed;
+  color:pink;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST QUESTION -->
+<div id="q1">
+<img class="teddy" src="https://i.imgur.com/8Km9tLL.png">
+
+<h1>Can we be okay again and get back together ❤️</h1>
+
+<button id="yes1" class="btn" onclick="startFlow()">Yes 💖</button>
+<button id="no1" class="btn" onclick="moveNo('no1')">No 😢</button>
+</div>
+
+<!-- VIDEO + SECOND QUESTION -->
+<div id="q2" style="display:none;">
+
+<video id="myVideo" controls playsinline>
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<div id="videoText">
+  I love you ❤️<br>
+  I will love you till the day I die.
+</div>
+
+<h1>Will you marry me? 💍</h1>
+
+<button id="yes2" class="btn" onclick="finalMsg()">Yes 😍</button>
+<button id="no2" class="btn" onclick="moveNo('no2')">No 😢</button>
+
+</div>
+
+<script>
+
+/* start after first YES */
+function startFlow(){
+  document.getElementById("q1").style.display="none";
+  document.getElementById("q2").style.display="block";
+
+  let v=document.getElementById("myVideo");
+  v.play();
+}
+
+/* moving NO buttons */
+function moveNo(id){
+  let btn=document.getElementById(id);
+  let x=Math.random()*(window.innerWidth-100);
+  let y=Math.random()*(window.innerHeight-50);
+  btn.style.left=x+"px";
+  btn.style.top=y+"px";
+}
+
+/* final message */
+function finalMsg(){
+  document.body.innerHTML=`
+  <h1 style="margin-top:40vh;">
+  I’m really sorry ❤️<br><br>
+  I just want us back 🥺
+  </h1>`;
+}
+
+/* hearts */
+function createHeart(){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(Math.random()*10+15)+"px";
+  document.body.appendChild(h);
+
+  setTimeout(()=>h.remove(),6000);
+}
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
